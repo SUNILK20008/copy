@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I PUC Python Practical Programs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h2 {
+            color: #e67e22;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .program-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .program-header {
+            background-color: #34495e;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .program-title {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .copy-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .copy-btn:hover {
+            background-color: #219150;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            margin: 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+        code {
+            display: block;
+        }
+        .comment { color: #75715e; }
+        .string { color: #e6db74; }
+        .keyword { color: #f92672; }
+        .function { color: #66d9ef; }
+    </style>
+</head>
+<body>
+
+    [cite_start]<h1>I PUC Computer Science - Python Programs [cite: 1]</h1>
+    [cite_start]<p style="text-align:center;">Based on Chapter 5 to 10 Practical List [cite: 2, 3]</p>
+
+    <h2>Part A: Basics & Flow of Control</h2>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A1) Swap two numbers using a third variable [cite: 4]</span>
+            <button class="copy-btn" onclick="copyCode('code-a1')">Copy Code</button>
+        </div>
+        <pre><code id="code-a1">x = 10
+y = 50
+print("Values of variables before swapping")
+print("Value of x:", x)
+print("Value of y:", y)
+
+# Swapping of two variables using third variable
+temp = x
+x = y
+y = temp
+
+print("Values of variables after swapping")
+print("Value of x:", x)
+print("Value of y:", y)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A2) Arithmetic operations on two integers [cite: 18]</span>
+            <button class="copy-btn" onclick="copyCode('code-a2')">Copy Code</button>
+        </div>
+        <pre><code id="code-a2"># Program to input two numbers and performing all arithmetic operations
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+
+print("Printing the result for all arithmetic operations:-")
+print("Addition: ", num1 + num2)
+print("Subtraction: ", num1 - num2)
+print("Multiplication: ", num1 * num2)
+print("Division: ", num1 / num2)
+print("Modulus: ", num1 % num2)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A3) Rectangle Area and Perimeter [cite: 28]</span>
+            <button class="copy-btn" onclick="copyCode('code-a3')">Copy Code</button>
+        </div>
+        <pre><code id="code-a3"># Reading length from user
+length = float(input("Enter length of the rectangle: "))
+
+# Reading breadth from user
+breadth = float(input("Enter breadth of the rectangle: "))
+
+# Calculating area
+area = length * breadth
+
+# Calculating perimeter
+perimeter = 2 * (length + breadth)  # Note: Logic corrected to (l+b) based on standard formula, source implies multiplication logic but standard is +
+
+# Displaying results
+print("Area of rectangle = ", area)
+print("Perimeter of rectangle = ", perimeter)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A4) Simple Interest Calculation [cite: 40]</span>
+            <button class="copy-btn" onclick="copyCode('code-a4')">Copy Code</button>
+        </div>
+        <pre><code id="code-a4"># Reading principal amount, rate and time
+principal = float(input('Enter amount: '))
+time = float(input('Enter time: '))
+rate = float(input('Enter rate: '))
+
+# Calculation
+simple_interest = (principal * time * rate) / 100
+
+# Displaying result
+print('Simple interest is: ', simple_interest)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A5) Largest among three numbers [cite: 54]</span>
+            <button class="copy-btn" onclick="copyCode('code-a5')">Copy Code</button>
+        </div>
+        <pre><code id="code-a5">num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+num3 = float(input("Enter third number: "))
+
+if (num1 >= num2) and (num1 >= num3):
+    largest = num1
+elif (num2 >= num1) and (num2 >= num3):
+    largest = num2
+else:
+    largest = num3
+
+print("The largest number is", largest)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A6) Driving License Eligibility [cite: 65]</span>
+            <button class="copy-btn" onclick="copyCode('code-a6')">Copy Code</button>
+        </div>
+        <pre><code id="code-a6"># Program to check the eligibility for driving license
+name = input("What is your name? ")
+age = int(input("What is your age? "))
+
+# Checking the age and displaying the message accordingly
+if age >= 18:
+    print("You are eligible to apply for the driving license.")
+else:
+    print("You are not eligible to apply for the driving license.")</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A7) Min and Max of 5 numbers [cite: 75]</span>
+            <button class="copy-btn" onclick="copyCode('code-a7')">Copy Code</button>
+        </div>
+        <pre><code id="code-a7">smallest = 0
+largest = 0
+
+for a in range(0, 5):
+    x = int(input("Enter the number: "))
+    if a == 0:
+        smallest = largest = x
+    if x < smallest:
+        smallest = x
+    if x > largest:
+        largest = x
+
+print("The smallest number is", smallest)
+print("The largest number is ", largest)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A8) Student Grade Calculation [cite: 88]</span>
+            <button class="copy-btn" onclick="copyCode('code-a8')">Copy Code</button>
+        </div>
+        <pre><code id="code-a8">n = float(input('Enter the percentage of the student: '))
+
+if n > 90:
+    print("Grade A")
+elif n > 80:
+    print("Grade B")
+elif n > 70:
+    print("Grade C")
+elif n >= 60:
+    print("Grade D")
+else:
+    print("Grade E")</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A9) Multiplication Table [cite: 107]</span>
+            <button class="copy-btn" onclick="copyCode('code-a9')">Copy Code</button>
+        </div>
+        <pre><code id="code-a9">num = int(input("Enter the number: "))
+count = 1
+while count <= 10:
+    prd = num * count
+    print(num, 'x', count, '=', prd)
+    count += 1</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A10) Sum of digits of an integer [cite: 115]</span>
+            <button class="copy-btn" onclick="copyCode('code-a10')">Copy Code</button>
+        </div>
+        <pre><code id="code-a10">sum = 0
+# Getting user input
+n = int(input("Enter the number: "))
+
+# looping through each digit
+while n > 0:
+    digit = n % 10
+    sum = sum + digit
+    n = n // 10
+
+# Printing the sum
+print("The sum of digits of the number is", sum)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A11) Check Palindrome Number [cite: 126]</span>
+            <button class="copy-btn" onclick="copyCode('code-a11')">Copy Code</button>
+        </div>
+        <pre><code id="code-a11">n = int(input("Enter a number:"))
+# Making a copy of the input number
+temp = n
+# Declaring a variable to store the reverse
+reverse = 0
+
+# Reversing the number using a while loop
+while n > 0:
+    digit = n % 10
+    reverse = reverse * 10 + digit
+    n = n // 10
+
+# Checking whether the reversed number is equal to the original
+if temp == reverse:
+    print("Palindrome")
+else:
+    print("Not a Palindrome")</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">A12) Pattern Printing [cite: 143]</span>
+            <button class="copy-btn" onclick="copyCode('code-a12')">Copy Code</button>
+        </div>
+        <pre><code id="code-a12">rows = int(input("Enter the number of rows: "))
+
+for i in range(rows, 0, -1):
+    for j in range(1, i + 1):
+        # print the number from 1 to i+1
+        print(j, end=" ")
+    
+    # print the next row in new line
+    print()</code></pre>
+    </div>
+
+    <h2>Part B: Functions, Strings, Lists, Tuples & Dictionaries</h2>
+
+    <div class="program-container">
+        <div class="program-header">
+            <span class="program-title">B1) Function for Mr./Ms. [cite_start]Prefix [cite: 158]</span>
+            <button class="copy-btn" onclick="copyCode('code-b1')">Copy Code</button>
+        </div>
+        <pre><code id="code-b1"># Defining a function which takes name and gender as input
+def prefix(name, gender):
+    if (gender == 'M' or gender == 'm'):
+        print("Hello, Mr.", name)
+    elif (gender == 'F' or gender == 'f'):
+        print("Hello, Ms.", name)
+    else:
+        print("Please enter only M or F in gender")
+
+# Asking the user to enter the name
+name = input("Enter your name: ")
+
+# Asking the user to enter the gender as M/F
+gender = input("Enter your gender: M for Male, and F for Female: ")
+
+# calling the function
+prefix(name, gender)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B2) Quadratic Equation Determinant [cite: 173]</span>
+            <button class="copy-btn" onclick="copyCode('code-b2')">Copy Code</button>
+        </div>
+        <pre><code id="code-b2">def discriminant(a, b, c):
+    d = b**2 - 4 * a * c
+    return d
+
+print("For a quadratic equation in the form of ax^2 + bx + c = 0")
+a = int(input("Enter the value of a: "))
+b = int(input("Enter the value of b: "))
+c = int(input("Enter the value of c: "))
+
+# Calling the function to get the discriminant
+det = discriminant(a, b, c)
+
+if det > 0:
+    print("The quadratic equation has two real roots.")
+elif det == 0:
+    print("The quadratic equation has one real root.")
+else:
+    print("The quadratic equation doesn't have any real root.")</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B3) Swap Numbers Function [cite: 191]</span>
+            <button class="copy-btn" onclick="copyCode('code-b3')">Copy Code</button>
+        </div>
+        <pre><code id="code-b3"># defining a function to swap the numbers
+def swapN(a, b):
+    if a < b:
+        return b, a
+    else:
+        return a, b
+
+# asking the user to provide two numbers
+n1 = int(input("Enter Number 1: "))
+n2 = int(input("Enter Number 2: "))
+print("Entered values are :")
+print("Number 1:", n1, " Number 2: ", n2)
+
+print("Returned value from swap function:")
+# calling the function to get the returned value
+n1, n2 = swapN(n1, n2)
+print("Number 1:", n1, " Number 2: ", n2)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B4) String Statistics [cite: 208]</span>
+            <button class="copy-btn" onclick="copyCode('code-b4')">Copy Code</button>
+        </div>
+        <pre><code id="code-b4">userInput = input("Write a sentence: ")
+totalChar = len(userInput)
+print("Total Characters: ", totalChar)
+
+totalAlpha = totalDigit = totalSpecial = 0
+for a in userInput:
+    if a.isalpha():
+        totalAlpha += 1
+    elif a.isdigit():
+        totalDigit += 1
+    else:
+        totalSpecial += 1
+
+print("Total Alphabets: ", totalAlpha)
+print("Total Digits: ", totalDigit)
+print("Total Special Characters: ", totalSpecial)
+
+# Count number of words (Assume that each word is separated by one space)
+totalSpace = 0
+for b in userInput:
+    if b.isspace():
+        totalSpace += 1
+
+print("Total Words in the Input :", (totalSpace + 1))</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B5) Convert to Title Case [cite: 231]</span>
+            <button class="copy-btn" onclick="copyCode('code-b5')">Copy Code</button>
+        </div>
+        <pre><code id="code-b5">def convertToTitle(string):
+    titleString = string.title()
+    print("The input string in title case is:", titleString)
+
+userInput = input("Write a sentence: ")
+# Counting the number of space to get the number of words
+totalSpace = 0
+for b in userInput:
+    if b.isspace():
+        totalSpace += 1
+
+# If the string is already in title case
+if userInput.istitle():
+    print("The String is already in title case")
+# If the string is not in title case and consists of more than one word
+elif totalSpace > 0:
+    convertToTitle(userInput)
+# If the string is of one word only
+else:
+    print("The String is of one word only")</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B6) Replace Space with Hyphen [cite: 251]</span>
+            <button class="copy-btn" onclick="copyCode('code-b6')">Copy Code</button>
+        </div>
+        <pre><code id="code-b6"># replaceChar function to replace space with hyphen
+def replaceChar(string):
+    return string.replace(' ', '-')
+
+userInput = input("Enter a sentence: ")
+
+# Calling the replaceChar function
+result = replaceChar(userInput)
+
+# Printing the modified sentence
+print("The new sentence is:", result)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B7) Count element occurrence in List [cite: 262]</span>
+            <button class="copy-btn" onclick="copyCode('code-b7')">Copy Code</button>
+        </div>
+        <pre><code id="code-b7"># defining a list
+list1 = [10, 20, 30, 40, 50, 60, 20, 50, 10, 30, 50, 30, 24, 45]
+
+# printing the list for the user
+print("The list is:", list1)
+
+# asking the element to count
+inp = int(input("Which element occurrence would you like to count? "))
+
+# using the count function
+count = list1.count(inp)
+
+# printing the output
+print("The count of element", inp, "in the list is:", count)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B8) Largest element in List (Function) [cite: 273]</span>
+            <button class="copy-btn" onclick="copyCode('code-b8')">Copy Code</button>
+        </div>
+        <pre><code id="code-b8"># Without using max() function of the list
+def largestNum(list1):
+    length = len(list1)
+    num = 0
+    for i in range(length):
+        if i == 0 or list1[i] > num:
+            num = list1[i]
+    return num
+
+list1 = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+# Using largestNum function
+max_num = largestNum(list1)
+
+# Printing all the elements for the list
+print("The elements of the list", list1)
+
+# Printing the largest num
+print("\nThe largest number of the list:", max_num)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B9) Remove Duplicates from List [cite: 289]</span>
+            <button class="copy-btn" onclick="copyCode('code-b9')">Copy Code</button>
+        </div>
+        <pre><code id="code-b9"># function to remove the duplicate elements
+def removeDup(list1):
+    length = len(list1)
+    # Defining a new list for adding unique elements
+    newList = []
+    for a in range(length):
+        # Checking if an element is not in the new List
+        if list1[a] not in newList:
+            newList.append(list1[a])
+    return newList
+
+# Defining empty list
+list1 = []
+# Asking for number of elements to be added in the list
+inp = int(input("How many elements do you want to add in the list? "))
+# Taking the input from user
+for i in range(inp):
+    a = int(input("Enter the elements: "))
+    list1.append(a)
+
+# Printing the list
+print("The list entered is:", list1)
+
+# Printing the list without any duplicate elements
+print("The list without any duplicate element is:", removeDup(list1))</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B10) Email Tuples [cite: 314]</span>
+            <button class="copy-btn" onclick="copyCode('code-b10')">Copy Code</button>
+        </div>
+        <pre><code id="code-b10">emails = tuple()
+username = tuple()
+domainname = tuple()
+
+# Create empty tuple 'emails', 'username' and domain-name
+n = int(input("How many email ids you want to enter?: "))
+for i in range(0, n):
+    emid = input("> ")
+    # It will assign emailid entered by user to tuple 'emails'
+    emails = emails + (emid,)
+    # This will split the email id into two parts
+    spl = emid.split("@")
+    # assigning returned list first part to username and second to domain
+    username = username + (spl[0],)
+    domainname = domainname + (spl[1],)
+
+print("\nThe email ids in the tuple are:")
+print(emails)
+
+print("\nThe username in the email ids are:")
+print(username)
+
+print("\nThe domain name in the email ids are:")
+print(domainname)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B11) Student Tuple Search [cite: 342]</span>
+            <button class="copy-btn" onclick="copyCode('code-b11')">Copy Code</button>
+        </div>
+        <pre><code id="code-b11">name = tuple()
+# Create empty tuple 'name' to store the values
+n = int(input("How many names do you want to enter?: "))
+for i in range(0, n):
+    num = input("> ")
+    # it will assign name entered by user to tuple 'name'
+    name = name + (num,)
+
+print("\nThe names entered in the tuple are:")
+print(name)
+
+search = input("\nEnter the name of the student you want to search? ")
+
+# Using membership function to check if name is present or not
+if search in name:
+    print("The name", search, "is present in the tuple")
+else:
+    print("The name", search, "is not found in the tuple")</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B12a) Dictionary from String [cite: 359]</span>
+            <button class="copy-btn" onclick="copyCode('code-b12a')">Copy Code</button>
+        </div>
+        <pre><code id="code-b12a">myStr = "2nd PU Course"
+print("The input string is:", myStr)
+myDict = dict()
+for character in myStr:
+    if character in myDict:
+        myDict[character] += 1
+    else:
+        myDict[character] = 1
+
+print("The dictionary created from characters of the string is:")
+print(myDict)</code></pre>
+    </div>
+
+    <div class="program-container">
+        <div class="program-header">
+            [cite_start]<span class="program-title">B12b) Student Marks Dictionary [cite: 373]</span>
+            <button class="copy-btn" onclick="copyCode('code-b12b')">Copy Code</button>
+        </div>
+        <pre><code id="code-b12b">no_of_std = int(input("Enter number of students: "))
+result = {}
+for i in range(no_of_std):
+    print("Enter Details of student No.", i + 1)
+    roll_no = int(input("Roll No: "))
+    std_name = input("Student Name: ")
+    marks = int(input("Marks: "))
+    result[roll_no] = [std_name, marks]
+
+print(result)
+
+# Display names of students who have got marks more than 75
+for student in result:
+    if result[student][1] > 75:
+        print("Student's name who get more than 75 marks is/are", (result[student][0]))</code></pre>
+    </div>
+
+    <script>
+        function copyCode(elementId) {
+            var copyText = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(copyText).then(function() {
+                alert("Copied to clipboard!");
+            }, function(err) {
+                console.error('Async: Could not copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
